@@ -165,6 +165,13 @@ claude mcp add --transport http oraclenet https://tooloracle.io/quantum/mcp/
 Free: free tools only, no registration (tools on hold are not available).
 Paid: x402-v2 USDC on Base, only the six endpoints listed at https://tooloracle.io/.well-known/x402 ($0.005–$19.99).
 
+## Related Research – MORPH LIFE
+
+An experimental persistent digital research observatory developed by FeedOracle Technologies, investigating mathematical self-organization, functional development and collective intelligence. It is a separate, non-commercial research project and not an OracleNet service: read-only, no tools.
+
+- Live observatory: https://world.agentnomos.network/
+- Research repository: https://github.com/feedoracle/morph-life
+
 ## Links
 
 - [OracleNet Manifest](https://tooloracle.io/.well-known/oraclenet.json)
