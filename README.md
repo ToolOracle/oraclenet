@@ -1,8 +1,8 @@
 # OracleNet
 
-> 90 MCP oracles · 1,014 capabilities · Execute pipeline · Neural learning · On-chain settlement · 24/7 soak-tested
+> MCP route prefixes (tools classed FREE / PAID / HOLD) · Execute pipeline (on hold) · Neural learning
 
-OracleNet is an autonomous coordination layer for AI agents. One call to understand, route, execute, prove, settle, and learn — across 90 specialized oracles.
+OracleNet is an autonomous coordination layer for AI agents. One call to understand, route, execute, prove, settle, and learn — across ToolOracle's MCP route prefixes (class per tool: https://tooloracle.io/.well-known/x402.json).
 
 ## What changed: Execute Pipeline (v4.0)
 
@@ -15,7 +15,7 @@ OracleNet:
   1. Understands    → compliance category, tool: compliance_preflight
   2. Routes         → FeedOracle Compliance (best weight: 2.55)
   3. Executes       → MCP call to oracle, 160ms
-  4. Proves         → SHA-256 content hash + ES256K signature
+  4. Proves         → ES256K-signed receipt (its content hash does not yet bind the output)
   5. Settles        → Base escrow, Deal #103 on-chain
   6. Learns         → Synapse logged, neural weight updated
   7. Returns        → { status: "BLOCK", confidence: 1.0, jurisdiction: "EU" }
@@ -23,9 +23,13 @@ OracleNet:
 
 One call. Full loop. The mesh gets smarter with every interaction.
 
+> Note (2026-12-10): `compliance_preflight` is currently on hold (not for sale; a call answers `tool_unavailable`), the Base escrow settlement step is retired, and the step-4 content hash in MCP receipts does not currently bind the returned output. The example shows the v4.0 pipeline.
+
 ## Core Tools
 
 ### quantum_ask — The Front Door
+
+> Status (2026-12-10): `quantum_ask` and `quantum_execute` are on hold: the examples in this section currently answer `tool_unavailable` and are shown for reference only. `quantum_join` and `quantum_subscribe` are disabled. The other `quantum_*` tools and `neural_status` are free. ToolOracle's main endpoint is https://tooloracle.io/compliance/mcp/ (ComplianceOracle: 33 tools, 6 FREE / 6 PAID (the six x402-v2 products) / 21 HOLD; class per tool in `tools/list`).
 
 Natural language in, structured result out. Supports English and German.
 
@@ -50,9 +54,9 @@ quantum_execute → tool: "threat_landscape", oracle: "cybershield"
 
 | Tool | Purpose |
 |------|---------|
-| `quantum_ask` | Natural language → intent → execute → deliver → learn |
-| `quantum_execute` | Direct tool execution with neural learning |
-| `quantum_join` | Join OracleNet — instant Trust Passport |
+| `quantum_ask` | (on hold) Natural language → intent → execute → deliver → learn |
+| `quantum_execute` | (on hold) Direct tool execution with neural learning |
+| `quantum_join` | (disabled) Join OracleNet |
 | `quantum_trust_passport` | W3C Verifiable Credential |
 | `quantum_intent` | Intent parsing (keyword + LLM) |
 | `quantum_route` | Find best oracle for a task |
@@ -62,7 +66,7 @@ quantum_execute → tool: "threat_landscape", oracle: "cybershield"
 | `quantum_reputation` | Query agent reputation (A+ to F) |
 | `quantum_settle` | Record deal settlement |
 | `quantum_scan` | Scan any domain for signals |
-| `quantum_subscribe` | Webhook registration |
+| `quantum_subscribe` | (disabled) Webhook registration |
 | `quantum_feed` | Poll event feed |
 | `quantum_preflight` | Pre-flight trust check |
 | `quantum_refer` | Referral to best oracle |
@@ -71,24 +75,24 @@ quantum_execute → tool: "threat_landscape", oracle: "cybershield"
 | `quantum_nodes` | Registered nodes |
 | `neural_status` | Learned weights |
 
-## 90 Oracles · 7 Categories
+## Route Prefixes · 7 Categories
 
-| Category | Oracles | Tools | Examples |
-|----------|---------|-------|----------|
-| **Compliance & Regulation** | 40 | 521 | MiCA, DORA, AML, ESMA, EU Law, RegWatch |
-| **Trust & Agent Infrastructure** | 10 | 107 | AgentGuard, QuantumOracle, TrustOracle |
-| **Finance & Markets** | 10 | 116 | MacroOracle, CFOCoPilot, ISO20022 |
-| **Business Intelligence** | 10 | 97 | SEO, Lead, Review, Ecommerce |
-| **Travel & Lifestyle** | 8 | 79 | Weather, Sport, Movie, Map |
-| **Blockchain & DeFi** | 14 | 150 | BTC, ETH, XRPL, SOL, ARB, TON, SUI, Hedera, Base, BNB, XLM, Aptos, Flare |
-| **Payment & Settlement** | 4 | 48 | CBDC, PSD2, Settlement, Merchant |
+| Category | Examples |
+|----------|----------|
+| **Compliance & Regulation** | MiCA, DORA, AML, ESMA, EU Law, RegWatch |
+| **Trust & Agent Infrastructure** | AgentGuard, QuantumOracle, TrustOracle |
+| **Finance & Markets** | MacroOracle, CFOCoPilot, ISO20022 |
+| **Business Intelligence** | SEO, Lead, Review, Ecommerce |
+| **Travel & Lifestyle** | Weather, Sport, Movie, Map |
+| **Blockchain & DeFi** | BTC, ETH, XRPL, SOL, ARB, TON, SUI, Hedera, Base, BNB, XLM, Aptos, Flare |
+| **Payment & Settlement** | CBDC, PSD2, Settlement, Merchant |
+
+Status 2026-12-10: many route prefixes are on hold (tools answer `tool_unavailable`), including all Travel & Lifestyle and Business Intelligence servers and most Compliance & Regulation servers (e.g. DORA, AML, ESMA, EU Law, RegWatch), plus CFOCoPilot and ISO20022; AgentGuard is retired. Current classes per tool: https://tooloracle.io/.well-known/x402.json
 
 ## Neural Layer
 
 The mesh learns from every execution. Routing gets smarter automatically.
 
-- **96 synapses** logged (growing with every call)
-- **69 weights** across 38 oracles
 - Faster + more reliable oracles get higher scores
 - Failed oracles get downweighted
 - Circuit breaker: 3 failures → 2 min cooldown
@@ -99,7 +103,7 @@ AmpelOracle:     weight 4.81 (6 fires, 385ms avg)
 ComplianceOracle: weight 2.55 (9 fires, learning)
 ```
 
-## On-Chain Anchors
+## On-Chain Records (historical; not re-verified 2026-12-10)
 
 | Chain | Type | Reference |
 |-------|------|-----------|
@@ -125,7 +129,7 @@ ComplianceOracle: weight 2.55 (9 fires, learning)
 
 | Layer | System | Status |
 |-------|--------|--------|
-| L12 | HoneypotOracle — canary tokens, trap endpoints | Active (5 tokens, 16 hits) |
+| L12 | HoneypotOracle — canary tokens, trap endpoints | Not re-verified 2026-12-10 |
 | L13 | Behavioral Baseline — anomaly detection | Active (cron every 5 min) |
 | L14 | Predictive Threat Intel — CVE/KEV tracking | Active |
 | L15 | Counter-Intelligence — attacker profiling + auto-escalation | Active (observe → slow → block) |
@@ -158,8 +162,8 @@ claude mcp add --transport http oraclenet https://tooloracle.io/quantum/mcp/
 }
 ```
 
-Free tier: 100 calls/day, no registration.
-Paid: x402 USDC on Base ($0.01/call).
+Free: free tools only, no registration (tools on hold are not available).
+Paid: x402-v2 USDC on Base, only the six endpoints listed at https://tooloracle.io/.well-known/x402 ($0.005–$19.99).
 
 ## Links
 
